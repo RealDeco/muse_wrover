@@ -1,16 +1,8 @@
-packages:
-  extcomp:
-    url: https://github.com/RealDeco/xiaozhi-esphome.git
-    ref: main
-    refresh: 0s
-    files:
-      - devices/Under_Development/Modular/HW/sendspin-external_components_2026.10.0.yaml
-
 esphome:
   name: muse-luxe
   friendly_name: Muse Luxe
   min_version: 2026.10.0
-  name_add_mac_suffix: true
+  name_add_mac_suffix: false
   project:
     name: realdeco.muse_wrover
     version: "2026.10.0"
@@ -29,6 +21,8 @@ esphome:
 
 esp32:
   variant: esp32
+  flash_frequency: 80MHz
+  flash_mode: qio
   framework:
     type: esp-idf
     sdkconfig_options:
@@ -243,6 +237,7 @@ media_player:
 micro_wake_word:
   id: mww
   microphone: voice_mic
+  ring_buffer_duration: 800ms
   stop_after_detection: false  # Keep listening during replies so "stop" can be heard
   models:
     - okay_nabu
